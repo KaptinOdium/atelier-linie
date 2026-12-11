@@ -1,0 +1,82 @@
+ATELIÉR LINIE
+Česká šablona pro architekturu, interiéry a design
+
+Začněte souborem sablona.html. Otevřete jej v aktuálním prohlížeči.
+Funguje přímo z disku, bez instalace a bez účtu. Vpravo nahoře klikněte
+na ikonu dvou posuvníků s názvem „Upravit šablonu“.
+
+1   Přizpůsobení
+
+V rozbalovací nabídce nahoře vyberte část webu. Na kartě Vzhled změňte
+rozvržení, písmo a barvy. Každá část má vlastní nastavení. Tlačítko
+„Písmo pro celý web“ sjednotí písmo ve všech částech.
+
+Na kartě Obsah upravte název, popis, logo a texty menu. V Portfoliu
+přidejte, přesuňte nebo odeberte projekty a nahrajte vlastní fotografie.
+První projekt otevírá úvodní prezentaci. V mřížce se objeví na konci,
+aby se stejná fotografie neopakovala hned pod úvodem. Shodná kategorie
+sdružuje projekty do jednoho filtru. Popis projektu se ukáže po kliknutí.
+U fotografie napište i stručný popis pro návštěvníky se čtečkou.
+
+Pro úvodní snímek se nejlépe hodí široká fotografie s hlavním motivem
+uprostřed. Editor přijímá JPG, PNG, WebP a AVIF do 35 MB. V obrázcích
+na webu zkrátí delší stranu nejvýše na 2 400 bodů, u loga na 640 bodů.
+Původní obrázky si uschovejte zvlášť.
+
+V Ceníku služeb upravte ceny, jednotky, popisy a poznámku pod seznamem.
+V Kontaktu vyplňte platný e-mail, telefon, adresu a případný odkaz
+na sociální síť včetně https://. Nepotřebné kontaktní údaje můžete smazat.
+Před zveřejněním nahraďte ukázkový název, texty, projekty, ceny a kontakty.
+Ateliér Linie je ukázkové studio a vyobrazené projekty jsou fiktivní.
+
+2   Uložení a záloha
+
+„Uložit kopii“ stáhne nový soubor sablona.html s aktuálním obsahem
+a editorem. Otevřením této kopie pokračujte v úpravách na jiném zařízení.
+Automatické ukládání funguje místně v prohlížeči, pokud dovolí úložiště
+IndexedDB. Staženou kopii si ponechte jako zálohu. Původní soubor
+na disku se sám nepřepíše a změny se nikam neodesílají.
+
+3   Nahrání na vlastní hosting
+
+„Stáhnout web“ vytvoří soubor index.html pro návštěvníky. Obsahuje
+fotografie, mapu, písmo, styly i skripty. Neobsahuje ovládací panel.
+K publikování stačí běžný statický hosting s JavaScriptem v prohlížeči.
+Složka web v tomto balíčku obsahuje hotovou ukázku a dva soubory kalendáře.
+
+• Nahraďte ukázkový web/index.html svým staženým souborem index.html.
+• Přes správce souborů hostingu nebo SFTP nahrajte obsah složky web
+  do cílové složky. Chcete-li zachovat původní stránky, použijte třeba
+  novou podsložku studio. Potom web najdete na adrese vase-domena.cz/studio/.
+• Před náhradou existujícího webu si původní soubory zálohujte.
+  Soubory sablona.html, START.txt, nastroje a podklady patří mimo veřejný web.
+• Ověřte menu, přepínání snímků, kontakty a mapu na mobilu i počítači.
+  Další změny proveďte v místní kopii a nahrajte nový index.html.
+  Při příští úpravě nevracejte starou verzi aktualizovaného fairs.json.
+
+Samotný soubor index.html funguje i bez ostatních souborů s vloženými
+termíny. Pokud hosting blokuje vložené styly, skripty nebo datové adresy
+obrázků a písem, vyžádejte si vhodné nastavení pro tuto stránku. Pro vložení
+do existujícího webu můžete na podsložku odkázat z jeho menu.
+
+4   Mapa a termíny
+
+Stránka Veletrhy vzniká automaticky z dat kalendáře. Filtrovat lze podle
+oblasti a měsíce. Skupinu bodů rozbalíte kliknutím na číslo. U každé akce
+se dostanete na web pořadatele. Skončené akce se skryjí podle místního
+data v místě konání. Vložené termíny pro rok 2027 byly ověřeny 11. 12. 2026.
+
+Pro nové termíny z webů pořadatelů nastavte pravidelnou kontrolu podle
+souboru nastroje/VELETRHY.txt. Vyžaduje Python 3.9+ a plánovač úloh.
+Na čistě statickém hostingu lze pravidelně nahrávat jen nový fairs.json.
+Před cestou si termín vždy ověřte u pořadatele.
+
+5   Podklady
+
+Písmo DM Sans je přiloženo pod licencí SIL Open Font License 1.1.
+Text licence najdete v podklady/OFL.txt. Ostatní písma jsou systémová.
+Podklad mapy vychází z veřejně dostupných dat Natural Earth 1 : 110 mil.
+https://www.naturalearthdata.com/about/terms-of-use/
+Zdrojem termínů jsou odkazy v kalendáři a v aktualizačním skriptu.
+Šest ilustračních obrázků bylo vytvořeno vestavěným nástrojem pro
+generování obrázků. Jsou přiloženy ve složce podklady/obrazky.

@@ -1,0 +1,49 @@
+Veletrhy designu na vlastním hostingu
+
+Stránka načítá fairs.json ze složky s index.html. Pokud soubor chybí nebo
+návštěvník otevře šablonu přímo z disku, použije se kalendář uložený v HTML.
+Soubor fairs-data.js je vstupem pro aktualizační skript. Nechte jej vedle
+index.html, případně použijte volbu --catalog s cestou k souboru.
+Prohlížeč automaticky skryje skončené akce podle místního data konání.
+
+Jak zapnout kontrolu termínů
+
+1. Na serveru s Pythonem 3.9 nebo novějším uložte update_fairs.py mimo
+   veřejnou složku. Žádné balíčky ani API klíče nepotřebujete. Skript musí
+   mít přístup k internetu a právo zapsat fairs.json ve složce webu.
+
+2. V následujícím příkladu nahraďte obě cesty vlastními. Pro ověření bez
+   zápisu přidejte na konec příkazu --check.
+
+   python3 /home/studio/update_fairs.py /home/studio/public_html
+
+3. Pro pravidelnou aktualizaci vložte do plánovače cron tento řádek.
+   Kontrola proběhne v pondělí ve 4.15 podle času serveru.
+
+   15 4 * * 1 /usr/bin/python3 /home/studio/update_fairs.py /home/studio/public_html
+
+Na hostingu bez Pythonu můžete plánovač spustit na jiném počítači nad
+místní kopií webu. Na hosting pak přeneste nově vygenerovaný fairs.json.
+Samotné nahrání HTML plánovač nezapne.
+
+Které údaje se mění
+
+Skript kontroluje zveřejněné termíny 20 známých akcí. Pro Maison&Objet
+Premier používá kalendář pařížské obchodní komory, pro ostatní akce weby
+pořadatelů. Seznam SOURCES ve skriptu určuje podporované domény. Výjimky,
+kdy se kontroluje jiná stránka než odkaz pro návštěvníka, uvádí DATE_PAGES.
+U každé akce se hledá nejbližší platný ročník ve stejné sezóně. Termíny se
+nikdy nepočítají přičtením roku. U Design Show Australia se sleduje pouze
+Melbourne, protože se některé ročníky pořádají v jiných městech.
+
+Nové veletrhy, změny místa, přesuny na jiné roční období a zrušení akcí
+vyžadují redakční kontrolu. Upravte pole v souboru fairs-data.js, zachovejte
+jedinečné id a platný zápis JSON v hranatých závorkách. Pro ruční opravu
+již staženého termínu upravte i odpovídající záznam ve fairs.json. Nové id
+bez položky v SOURCES se přenese jako ručně spravované. Pokud pořadatel
+změní podobu webu, zkontrolujte vypsaná varování a upravte čtení termínů.
+
+Při nedostupném nebo nejednoznačném zdroji se použije poslední platný údaj.
+Když kontrola nepotvrdí žádný termín, skript skončí s chybou a soubor
+nepřepíše. Pro místní testy bez internetu spusťte vedle skriptu příkaz
+python3 test_update_fairs.py.

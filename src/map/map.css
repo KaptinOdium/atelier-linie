@@ -1,0 +1,171 @@
+/* Scoped to the interactive fair map. All vectors are supplied locally by map.js. */
+.df-map {
+  --df-accent: var(--ink, #232421);
+  --df-dark: #22231f;
+  --df-line: #deded8;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--df-dark);
+  background: #f1f1ee;
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.df-map *, .df-map *::before, .df-map *::after { box-sizing: border-box; }
+.df-map [hidden] { display: none !important; }
+.df-map:focus-visible, .df-map :focus-visible { outline: 2px solid #272822; outline-offset: 3px; }
+.df-map:focus-visible { outline-offset: -3px; }
+.df-map button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  text-transform: none;
+  line-height: 1.3;
+  letter-spacing: normal;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  min-height: 0;
+  background: transparent;
+}
+.df-map a { color: inherit; }
+.df-plane, .df-pins {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-y;
+}
+.df-pins { pointer-events: none; }
+.df-zoomed .df-plane { cursor: grab; touch-action: none; }
+.df-zoomed.df-moving .df-plane { cursor: grabbing; }
+.df-plane svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #cecec6;
+  stroke: #fafaf8;
+  stroke-width: .8;
+  pointer-events: none;
+  max-width: none;
+}
+.df-map .df-pin {
+  position: absolute;
+  pointer-events: auto;
+  left: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 100%;
+  touch-action: manipulation;
+}
+.df-map .df-pin:hover, .df-map .df-pin:focus-visible, .df-map .df-active { z-index: 1; }
+.df-dot {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  color: #fff;
+  background: var(--df-dark);
+  box-shadow: 0 1px 3px #0002;
+  font: 500 .8125rem/1 Arial, sans-serif;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.df-group .df-dot { width: 26px; height: 26px; }
+.df-map .df-pin:hover .df-dot, .df-map .df-pin:focus-visible .df-dot { transform: scale(1.18); }
+.df-active .df-dot, .df-pin[aria-expanded="true"] .df-dot {
+  background-color: var(--df-accent);
+  color: #fff;
+  box-shadow: 0 0 0 5px #17181428, 0 0 0 1px #17181430;
+}
+.df-map .df-tools {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  display: grid;
+  background: white;
+  box-shadow: 0 1px 5px #24261e12;
+}
+.df-map .df-tool, .df-map .df-close { width: 38px; height: 38px; }
+.df-map .df-tool + .df-tool { border-top: 1px solid var(--df-line); }
+.df-map .df-tool svg, .df-map .df-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; }
+.df-map .df-tool:hover:enabled, .df-map .df-close:hover, .df-map .df-choice:hover { background: #f3f3ef; }
+.df-map .df-tool:disabled { color: #aaa; cursor: default; }
+.df-map .df-credit {
+  position: absolute;
+  bottom: 9px;
+  left: 12px;
+  color: #64665e;
+  background: #f1f1eec9;
+  font: 400 .75rem/1.4 Arial, sans-serif;
+  text-decoration: none;
+}
+.df-map .df-credit:hover { text-decoration: underline; }
+.df-map .df-pop {
+  position: absolute;
+  z-index: 2;
+  width: min(16rem, calc(100% - 24px));
+  max-height: min(17rem, calc(100% - 24px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 17px 19px 18px;
+  color: var(--df-dark);
+  background: #fff;
+  box-shadow: 0 3px 24px #1d1c1817;
+  font-size: .9375rem;
+  line-height: 1.4;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.df-map .df-close { position: absolute; right: 2px; top: 3px; }
+.df-heading {
+  display: block;
+  margin: 0 19px 11px 0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+.df-date, .df-place { font-size: .875rem; }
+.df-map .df-official, .df-map .df-local {
+  display: inline-block;
+  font-size: .875rem;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.df-map .df-official { margin-top: 13px; }
+.df-map .df-local { margin-bottom: 10px; }
+.df-map .df-official:hover, .df-map .df-local:hover { color: #52554c; }
+.df-list { margin: 0 -8px -7px; }
+.df-map .df-choice {
+  display: block;
+  width: 100%;
+  border-top: 1px solid var(--df-line);
+  text-align: left;
+  overflow-wrap: anywhere;
+  padding: 9px 8px;
+}
+.df-name, .df-when { display: block; }
+.df-when { margin-top: 3px; font-size: .8125rem; color: #63635d; }
+@media (pointer: coarse) {
+  .df-map .df-tool, .df-map .df-close { width: 42px; height: 42px; }
+  .df-map .df-pin { width: 35px; height: 35px; }
+}
+@media (prefers-reduced-motion: reduce) { .df-dot { transition: none; } }

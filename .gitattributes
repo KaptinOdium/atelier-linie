@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.woff2 binary
+*.webp binary
+sablona.html -text linguist-generated=true
+web/index.html -text linguist-generated=true
+src/map/map.js -text
+src/map/map.css -text
+podklady/OFL.txt -text
