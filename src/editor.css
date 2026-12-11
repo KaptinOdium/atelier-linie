@@ -47,7 +47,7 @@ body.editing{--ed:var(--panel)}
 .panel-end p{font-size:.83rem;margin-bottom:11px;min-height:18px}
 .panel-end .download-pair{display:grid;grid-template-columns:1fr 1.12fr;gap:9px}
 .panel-end button{padding:12px 5px;font-size:.92rem}
-.thumb{width:100%;height:134px;object-fit:cover;display:block;margin-bottom:10px;border-radius:5px}
+#settings .thumb{width:100%;height:134px;object-fit:cover;display:block;margin-bottom:10px;border-radius:5px}
 .upload{margin-bottom:18px}
 .upload label{position:relative;overflow:hidden}
 .upload label:focus-within{outline:2px solid currentColor;outline-offset:2px}
@@ -59,7 +59,13 @@ body.editing{--ed:var(--panel)}
 .panel-fields details p+p{margin-top:10px}
 .panel-fields .micro{font-size:.85rem;color:var(--muted);margin:0 0 8px}
 @media(max-width:900px){
- body.editing{--ed:0px;padding-bottom:58dvh}
+ body.editing{--ed:0px;padding-bottom:62dvh}
+ .editing .hero[data-style]{min-height:38dvh;padding-top:calc(var(--head) + 10px);padding-bottom:22px;justify-content:center}
+ .editing .hero[data-style] .hero-copy{max-width:100%}
+ .editing .hero[data-style] h1{font-size:clamp(2rem,5.9dvh,4.5rem);margin-block:10px 0}
+ .editing .hero .slide-nav,.editing .hero .explore{display:none}
+ .editing .hero .shade{background:linear-gradient(90deg,#181b13a3,#181b1320)}
+ .editing #portfolio,.editing #services,.editing #fairs,.editing #contact{padding-top:22px}
  #settings{top:auto;left:0;bottom:0;width:100%;height:min(62dvh,650px);border-radius:14px 14px 0 0;border:1px solid #cecec8;box-shadow:0 -12px 38px #0002;--edge:20px}
  .panel-head{padding-top:12px}
  .panel-title{margin-bottom:10px}

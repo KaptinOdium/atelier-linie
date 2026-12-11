@@ -31,4 +31,4 @@ Pro aktualizaci termínů 20 sledovaných veletrhů spusťte z kořene repozitá
 
 Zdrojové soubory najdete v [src](src/). Po úpravách spusťte z kořene repozitáře `node tools/build.cjs` s Node.js 18 nebo novějším. Před sestavením si vlastní exporty zazálohujte.
 
-Ateliér Linie a ukázkové projekty jsou fiktivní. [Ilustrační snímky](podklady/obrazky/) vznikly pomocí generativní AI. Mapa využívá data [Natural Earth](https://www.naturalearthdata.com/) a písmo DM Sans se šíří pod [licencí SIL Open Font License 1.1](podklady/OFL.txt).
+Ateliér Linie a ukázkové projekty jsou fiktivní. [Ilustrační snímky](podklady/obrazky/) vznikly pomocí generativní AI. Mapa využívá data [Natural Earth](https://www.naturalearthdata.com/). Písma [DM Sans](podklady/OFL.txt) a [Instrument Serif](podklady/OFL-Instrument-Serif.txt) se šíří pod licencí SIL Open Font License 1.1.

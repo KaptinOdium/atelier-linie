@@ -1,14 +1,14 @@
 'use strict';
 const sections={menu:'Menu a značka',hero:'Úvodní fotografie',portfolio:'Portfolio',services:'Ceník služeb',fairs:'Veletrhy designu',contact:'Kontakt'};
 const layoutOptions={
- menu:[['start','Logo vlevo, menu vpravo'],['center','Menu uprostřed'],['line','Velká písmena a linka']],
+ menu:[['overlay','Přes úvodní fotografii'],['start','Logo vlevo, menu vpravo'],['center','Menu uprostřed'],['line','Velká písmena a linka']],
  hero:[['start','Titulek vlevo dole'],['center','Titulek uprostřed'],['compact','Nižší fotografie']],
- portfolio:[['three','Tři sloupce'],['two','Dva sloupce'],['single','Velké fotografie']],
+ portfolio:[['editorial','Střídavá šířka fotografií'],['three','Tři sloupce'],['two','Dva sloupce'],['single','Velké fotografie']],
  services:[['rows','Rozbalovací seznam'],['full','Přes celou šířku'],['open','Otevřené popisy']],
  fairs:[['side','Mapa vedle seznamu'],['top','Mapa nad seznamem']],
  contact:[['columns','Dva sloupce'],['center','Na střed']]
 };
-const fonts=[['dm','DM Sans'],['serif','Georgia'],['classic','Palatino'],['arial','Arial'],['mono','Courier New']];
+const fonts=[['instrument','Instrument Serif + DM Sans'],['dm','DM Sans'],['serif','Georgia'],['classic','Palatino'],['arial','Arial'],['mono','Courier New']];
 const palettes=[['#191917','#ffffff','dm','Černá na bílé'],['#493827','#f1ede4','serif','Písková'],['#ecece2','#29382e','dm','Lesní zelená'],['#f6f6f3','#242424','dm','Tmavá']];
 const panel=document.createElement('aside');panel.hidden=true;panel.id='settings';panel.setAttribute('aria-label','Upravit šablonu');document.body.append(panel);
 let editSection='menu',editTab='design',projectIndex=0,serviceIndex=0,storeDB,saveTimer,saveMessage='Úpravy zůstávají v tomto prohlížeči.',saveSerial=0;
@@ -59,6 +59,7 @@ function designForm(){
  return `${selectField('layout','Rozvržení',layoutOptions[editSection],t.style)}
  ${selectField('font','Písmo',fonts,t.font)}
  <div class="small-pair">${colorField('ink','Barva textu',t)}${colorField('paper',editSection==='hero'?'Stín fotografie':'Pozadí',t)}</div>
+ ${editSection==='menu'&&t.style==='overlay'?colorField('overlayInk','Text menu na fotografii',{overlayInk:t.overlayInk||data.themes.hero.ink})+'<p class="desc">Barva textu a pozadí menu se projeví po posunutí stránky dolů.</p>':''}
  <div class="field">Barevné kombinace<div class="palette">${palettes.map(([ink,paper,font,label],i)=>`<button type="button" aria-label="${label}" title="${label}" data-palette="${i}" style="background:${paper};color:${ink};font-family:${esc(styles[font])}">Aa</button>`).join('')}</div></div>
  <div class="panel-inline">${action('font-all','Písmo pro celý web')}${action('undo-style','Obnovit vzhled sekce')}</div>
  <hr><p class="desc">${editSection==='hero'?'Pořadí úvodních fotografií a jejich popisky upravíte na kartě Obsah. První projekt se zobrazí při otevření webu.':'Na kartě Obsah můžete upravit text a další položky této sekce.'}</p>`;
@@ -136,7 +137,7 @@ function updatePreview(){
  else if(editSection==='services')services();
  else if(editSection==='hero'||editSection==='portfolio'){filter='';slide=projectIndex;hero();portfolio()}
  else if(editSection==='contact')contact();
- else if(isFair())$('#fairs h1').textContent=data.titles.fairs;
+ else if(isFair())$('#fairs h1').innerHTML=titleMarkup(data.titles.fairs);
  themes();scheduleSave();
 }
 function exportSource(editable){
@@ -174,7 +175,7 @@ panel.addEventListener('change',async e=>{
  const q=e.target.dataset.control,v=e.target.value;
  if(q==='section'){editSection=v;if(editTab==='help')editTab='design';paintForm();movePreview();return}
  if(q==='font'||q==='layout'){
-  data.themes[editSection][q==='font'?'font':'style']=v;themes();if(editSection==='services')services();scheduleSave();return
+  data.themes[editSection][q==='font'?'font':'style']=v;themes();if(editSection==='services')services();if(q==='layout'&&editSection==='menu')paintForm(true);scheduleSave();return
  }
  if(q==='item'){if(editSection==='services')serviceIndex=Number(v);else projectIndex=Number(v);
   paintForm();if(editSection==='hero')showSlide(projectIndex);

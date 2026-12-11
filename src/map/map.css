@@ -1,14 +1,17 @@
 /* Scoped to the interactive fair map. All vectors are supplied locally by map.js. */
 .df-map {
-  --df-accent: var(--ink, #232421);
-  --df-dark: #22231f;
-  --df-line: #deded8;
+  --df-accent: #a74b2c;
+  --df-dark: #282e22;
+  --df-olive: #39462c;
+  --df-paper: #fcfbf6;
+  --df-line: #dedfd4;
+  --df-muted: #595e50;
   position: absolute;
   inset: 0;
   isolation: isolate;
   overflow: hidden;
   color: var(--df-dark);
-  background: #f1f1ee;
+  background: #eae9e1;
   text-align: left;
   letter-spacing: normal;
   text-transform: none;
@@ -19,7 +22,7 @@
 }
 .df-map *, .df-map *::before, .df-map *::after { box-sizing: border-box; }
 .df-map [hidden] { display: none !important; }
-.df-map:focus-visible, .df-map :focus-visible { outline: 2px solid #272822; outline-offset: 3px; }
+.df-map:focus-visible, .df-map :focus-visible { outline: 2px solid var(--df-dark); outline-offset: 3px; }
 .df-map:focus-visible { outline-offset: -3px; }
 .df-map button {
   appearance: none;
@@ -53,8 +56,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  fill: #cecec6;
-  stroke: #fafaf8;
+  fill: #bfc7b3;
+  stroke: #f6f5ee;
   stroke-width: .8;
   pointer-events: none;
   max-width: none;
@@ -73,86 +76,99 @@
 .df-dot {
   display: grid;
   place-items: center;
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  border: 2px solid #fff;
+  border: 2px solid var(--df-paper);
   color: #fff;
-  background: var(--df-dark);
-  box-shadow: 0 1px 3px #0002;
-  font: 500 .8125rem/1 Arial, sans-serif;
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  background: var(--df-olive);
+  box-shadow: 0 1px 4px #28321e38;
+  font: 550 .8125rem/1 "DM Sans", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
-.df-group .df-dot { width: 26px; height: 26px; }
-.df-map .df-pin:hover .df-dot, .df-map .df-pin:focus-visible .df-dot { transform: scale(1.18); }
+.df-group .df-dot { width: 28px; height: 28px; }
+.df-map .df-pin:hover .df-dot, .df-map .df-pin:focus-visible .df-dot {
+  transform: scale(1.12);
+  background-color: var(--df-accent);
+}
 .df-active .df-dot, .df-pin[aria-expanded="true"] .df-dot {
   background-color: var(--df-accent);
-  color: #fff;
-  box-shadow: 0 0 0 5px #17181428, 0 0 0 1px #17181430;
+  box-shadow: 0 0 0 5px #a74b2c2e, 0 1px 5px #572f1833;
 }
 .df-map .df-tools {
   position: absolute;
-  bottom: 14px;
-  right: 14px;
+  bottom: 18px;
+  right: 18px;
   display: grid;
-  background: white;
-  box-shadow: 0 1px 5px #24261e12;
+  background: var(--df-paper);
+  color: var(--df-olive);
+  box-shadow: 0 0 0 1px #29321d14, 0 3px 12px #24271e0c;
 }
-.df-map .df-tool, .df-map .df-close { width: 38px; height: 38px; }
+.df-map .df-tool, .df-map .df-close { width: 40px; height: 40px; }
 .df-map .df-tool + .df-tool { border-top: 1px solid var(--df-line); }
 .df-map .df-tool svg, .df-map .df-close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; }
-.df-map .df-tool:hover:enabled, .df-map .df-close:hover, .df-map .df-choice:hover { background: #f3f3ef; }
-.df-map .df-tool:disabled { color: #aaa; cursor: default; }
+.df-map .df-tool:hover:enabled, .df-map .df-close:hover, .df-map .df-choice:hover {
+  background: #eeefe6;
+  color: var(--df-accent);
+}
+.df-map .df-tool:disabled { color: #9c9e92; cursor: default; }
 .df-map .df-credit {
   position: absolute;
   bottom: 9px;
   left: 12px;
-  color: #64665e;
-  background: #f1f1eec9;
-  font: 400 .75rem/1.4 Arial, sans-serif;
+  color: var(--df-muted);
+  background: #eae9e1e6;
+  font: 400 .75rem/1.4 "DM Sans", Arial, sans-serif;
   text-decoration: none;
 }
 .df-map .df-credit:hover { text-decoration: underline; }
 .df-map .df-pop {
   position: absolute;
   z-index: 2;
-  width: min(16rem, calc(100% - 24px));
+  width: min(17rem, calc(100% - 24px));
   max-height: min(17rem, calc(100% - 24px));
   overflow: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
-  padding: 17px 19px 18px;
+  scrollbar-color: #bfc7b3 transparent;
+  padding: 20px 21px;
   color: var(--df-dark);
-  background: #fff;
-  box-shadow: 0 3px 24px #1d1c1817;
+  background: var(--df-paper);
+  box-shadow: 0 0 0 1px #29321d12, 0 8px 32px #28321e20;
   font-size: .9375rem;
   line-height: 1.4;
   user-select: text;
   -webkit-user-select: text;
 }
-.df-map .df-close { position: absolute; right: 2px; top: 3px; }
+.df-map .df-close { position: absolute; right: 4px; top: 4px; }
 .df-heading {
   display: block;
-  margin: 0 19px 11px 0;
+  margin: 0 24px 12px 0;
   word-break: normal;
   overflow-wrap: anywhere;
-  font-size: 1.0625rem;
-  font-weight: 550;
-  line-height: 1.22;
-  letter-spacing: -.025em;
+  font-family: var(--display, Georgia, serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.015em;
+  text-wrap: balance;
 }
-.df-date, .df-place { font-size: .875rem; }
+.df-date, .df-place { font-size: .875rem; line-height: 1.55; }
+.df-date { color: var(--df-muted); font-variant-numeric: tabular-nums; }
 .df-map .df-official, .df-map .df-local {
   display: inline-block;
+  color: var(--df-olive);
   font-size: .875rem;
+  font-weight: 500;
   line-height: 1.6;
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
+  text-underline-offset: 4px;
 }
 .df-map .df-official { margin-top: 13px; }
 .df-map .df-local { margin-bottom: 10px; }
-.df-map .df-official:hover, .df-map .df-local:hover { color: #52554c; }
+.df-map .df-official:hover, .df-map .df-local:hover { color: var(--df-accent); }
 .df-list { margin: 0 -8px -7px; }
 .df-map .df-choice {
   display: block;
@@ -163,7 +179,8 @@
   padding: 9px 8px;
 }
 .df-name, .df-when { display: block; }
-.df-when { margin-top: 3px; font-size: .8125rem; color: #63635d; }
+.df-name { font-weight: 500; }
+.df-when { margin-top: 4px; font-size: .8125rem; color: var(--df-muted); }
 @media (pointer: coarse) {
   .df-map .df-tool, .df-map .df-close { width: 42px; height: 42px; }
   .df-map .df-pin { width: 35px; height: 35px; }

@@ -6,9 +6,9 @@ const page=$('#page'), editorEnabled=!!$('#editor-styles');
 const original=JSON.parse($('#website-data').textContent);
 let data=structuredClone(original.content);
 let slide=0, projectView=0, filter='', map, currentFair='', fairs=original.events, region='', month='', touchX=null, touchY=0, ignoreUntil=0;
-const styles={'dm':'"DM Sans", Arial, sans-serif','serif':'Georgia, "Times New Roman", serif','arial':'Arial, Helvetica, sans-serif','mono':'"Courier New", monospace','classic':'"Palatino Linotype", Palatino, Georgia, serif'};
+const styles={'instrument':'"Instrument Serif",Georgia,serif','dm':'"DM Sans", Arial, sans-serif','serif':'Georgia, "Times New Roman", serif','arial':'Arial, Helvetica, sans-serif','mono':'"Courier New", monospace','classic':'"Palatino Linotype", Palatino, Georgia, serif'};
 const marks={
- logo:'<svg class="mark" viewBox="0 0 42 39" fill="none" aria-hidden="true"><path d="M1 36 17.5 3h6L7 36zm10 0L27.5 3H33L16.5 36zm10 0 3-6h15l3 6zm5-10 6.5-13 6.4 13h-6l-.55-1.25-.6 1.25z" fill="currentColor"/></svg>',
+ logo:'<svg class="mark" viewBox="0 0 42 39" fill="none" aria-hidden="true"><path d="M1.5 37 18.5 2v35h-17Zm9 0 17-35v35h13" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>',
  menu:'<path d="M2 8h20M2 16h20"/>',close:'<path d="m5 5 14 14M5 19 19 5"/>',
  edit:'<path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2.4"/><circle cx="15" cy="17" r="2.4"/>',
  next:'<path d="m9.5 5 7 7-7 7"/>',prev:'<path d="m14.5 5-7 7 7 7"/>'
@@ -19,12 +19,15 @@ function metadata(p){return `<div class="hero-meta">${[p.type,p.place,p.year].fi
 function icButton(css,label,ic,att=''){return `<button type="button" class="${css}" aria-label="${label}" title="${label}" ${att}>${icon(ic,ic==='edit'?24:23)}</button>`}
 function applyTheme(key,el){
  const t=data.themes[key];if(!el||!t)return;
- el.style.setProperty('--family',styles[t.font]||styles.dm); el.style.setProperty('--ink',t.ink); el.style.setProperty('--paper',t.paper);
+ el.style.setProperty('--family',t.font==='instrument'?styles.dm:styles[t.font]||styles.dm);
+ el.style.setProperty('--display',styles[t.font]||styles.dm);
+ el.dataset.font=t.font; el.style.setProperty('--ink',t.ink); el.style.setProperty('--paper',t.paper);
  el.dataset.style=t.style;
 }
 function themes(){
  for(const key of Object.keys(data.themes))applyTheme(key,$('#'+key));
- applyTheme('portfolio',$('#project-detail'))
+ applyTheme('portfolio',$('#project-detail'));
+ $('#menu').style.setProperty('--overlay-ink',data.themes.menu.overlayInk||data.themes.hero.ink);
 }
 function header(){
  $('#menu').innerHTML=`<a class="brand" href="#uvod" aria-label="${esc(data.brand)} – úvod">${data.logo==='none'?'':data.logo?'<img class="own-logo" alt="" src="'+data.logo+'">':marks.logo}<em>${esc(data.brand)}</em></a>
@@ -37,17 +40,29 @@ function toggleMenu(open){
  b.title=open?'Zavřít menu':'Otevřít menu';b.setAttribute('aria-label',b.title)
 }
 function activateNav(){
+ const intro=!isFair()&&window.scrollY<32;
+ $('#menu').classList.toggle('at-top',intro);
  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-6;
  const priceTop=$('#services').getBoundingClientRect().top;
  const showingPrices=location.hash==='#cenik'&&priceTop>=-12&&priceTop<innerHeight*.5;
- const match=isFair()?'fairs':showingPrices?'services':bottom||$('#contact').getBoundingClientRect().top<innerHeight*.38?'contact':priceTop<innerHeight*.4?'services':'portfolio';
+ const match=intro?'':isFair()?'fairs':showingPrices?'services':bottom||$('#contact').getBoundingClientRect().top<innerHeight*.38?'contact':priceTop<innerHeight*.4?'services':'portfolio';
  for(const link of $$('.navlinks a')){if(link.dataset.nav===match)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')}
+}
+function titleMarkup(name){
+ const words=String(name||'').trim().split(/\s+/);
+ if(words.length<2)return esc(name);
+ const end=words.pop();
+ if(words.length>1&&/^[vskuzoai]$/i.test(words.at(-1)))return `${esc(words.slice(0,-1).join(' '))} <em>${esc(words.at(-1))}&nbsp;${esc(end)}</em>`;
+ return `${esc(words.join(' '))} <em>${esc(end)}</em>`;
 }
 function hero(){
  $('#hero').innerHTML=`<div class="shade"></div><button class="hero-open" type="button"></button>
  <div class="hero-copy" aria-live="polite" aria-atomic="true"></div>
- <div class="slide-nav" ${data.projects.length<2?'hidden':''}><div class="pager" aria-hidden="true"><span class="current"></span><div class="rail"><i></i></div><span>${formatNumber(data.projects.length)}</span></div>
- <div class="slide-buttons">${icButton('round','Předchozí projekt','prev','data-step="-1"')}${icButton('round','Další projekt','next','data-step="1"')}</div></div>`;
+ <div class="slide-nav" ${data.projects.length<2?'hidden':''}>
+ <div class="slide-buttons">${icButton('round','Předchozí projekt','prev','data-step="-1"')}${icButton('round','Další projekt','next','data-step="1"')}</div>
+ <div class="pager" aria-hidden="true"><span class="current"></span><div class="rail"><i></i></div><span>${formatNumber(data.projects.length)}</span></div>
+ <div class="thumbnails" role="group" aria-label="Výběr úvodní fotografie">${data.projects.map((p,i)=>`<button class="hero-thumb" type="button" aria-label="${esc(p.name)}" data-slide="${i}"><img src="${p.photo}" alt=""></button>`).join('')}</div>
+ </div>`;
  showSlide(slide,false);
 }
 function showSlide(i,animate=true){
@@ -57,14 +72,18 @@ function showSlide(i,animate=true){
  container.insertBefore(photo,$('.shade'));
  if(animate){photo.classList.add('reveal');setTimeout(()=>old.forEach(img=>img.remove()),590)}
  else old.forEach(img=>img.remove());
- $('.hero-copy').innerHTML=`<h1>${esc(p.name)}</h1>${metadata(p)}`;
+ $('.hero-copy').innerHTML=`${metadata(p)}<h1 class="${p.name.length>26?'long-name':''}">${titleMarkup(p.name)}</h1><span class="explore" aria-hidden="true">Detail projektu <i class="plus"></i></span>`;
  $('.hero-open').setAttribute('aria-label','Detail projektu '+p.name);
  $('.current',container).textContent=formatNumber(slide+1);$('.rail i').style.width=(100*(slide+1)/data.projects.length)+'%';
+ const strip=$('.thumbnails');
+ $$('.hero-thumb',strip).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===slide)));
+ const active=strip.children[slide];
+ if(active&&strip.clientWidth)strip.scrollLeft+=active.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-active.offsetWidth)/2;
 }
 function portfolio(){
  const cats=[...new Set(data.projects.map(p=>p.category).filter(Boolean))];
  if(!cats.includes(filter))filter='';
- $('#portfolio').innerHTML=`<div class="section-bar"><h2>${esc(data.titles.portfolio)}</h2>
+ $('#portfolio').innerHTML=`<div class="section-bar"><h2>${titleMarkup(data.titles.portfolio)}</h2>
  ${cats.length>1?`<div class="filters" role="group" aria-label="Filtrovat projekty">${['',...cats].map(c=>`<button type="button" data-filter="${esc(c)}">${esc(c||'Vše')}</button>`).join('')}</div>`:''}</div>
  <div class="project-grid" aria-live="polite"></div>`;
  gallery();
@@ -85,20 +104,20 @@ function detail(i){
  const last=d.querySelector(':focus')?.dataset.detailstep;
  d.innerHTML=`<div class="detail-frame"><img src="${p.photo}" alt="${esc(p.alt||p.name)}">${n>1?icButton('round detail-prev','Předchozí projekt','prev','data-detailstep="-1"')+icButton('round detail-next','Další projekt','next','data-detailstep="1"'):''}
  ${icButton('icon detail-close','Zavřít detail','close','autofocus')}</div>
- <div class="detail-body"><div><h2 id="detail-name">${esc(p.name)}</h2>${metadata(p)}</div><p>${esc(p.text)}</p></div>`;
+ <div class="detail-body"><div><h2 id="detail-name">${titleMarkup(p.name)}</h2>${metadata(p)}</div><p>${esc(p.text)}</p></div>`;
  if(!d.open)d.showModal();
  if(last)$(`[data-detailstep="${last}"]`,d)?.focus({preventScroll:true});
  d.scrollTop=0;
 }
 function services(){
  const fixed=data.themes.services.style==='open';
- $('#services').innerHTML=`<h2>${esc(data.titles.services)}</h2><div class="service-list">${data.services.map(p=>`<details ${fixed?'open':''}><summary ${fixed?'tabindex="-1"':''}><strong>${esc(p.name)}</strong><span>${esc(p.price)}</span><i class="plus" aria-hidden="true"></i></summary><p>${esc(p.text)}</p></details>`).join('')}<p class="note">${esc(data.priceNote)}</p></div>`;
+ $('#services').innerHTML=`<h2>${titleMarkup(data.titles.services)}</h2><div class="service-list">${data.services.map(p=>`<details ${fixed?'open':''}><summary ${fixed?'tabindex="-1"':''}><strong>${esc(p.name)}</strong><span>${esc(p.price)}</span><i class="plus" aria-hidden="true"></i></summary><p>${esc(p.text)}</p></details>`).join('')}<p class="note">${esc(data.priceNote)}</p></div>`;
 }
 function contact(){
  const c=data.contact;
  const phone=c.phone.replace(/[^+\d]/g,'');
  const social=/^https?:\/\/[^/]/i.test(c.social)?`<a href="${esc(c.social)}" rel="noopener noreferrer" target="_blank">${esc(c.socialLabel||'Sociální síť')}</a>`:'';
- $('#contact').innerHTML=`<div class="contact-main"><div><h2>${esc(data.titles.contact)}</h2><p class="contact-intro">${esc(c.intro)}</p></div>
+ $('#contact').innerHTML=`<div class="contact-main"><div><h2>${titleMarkup(data.titles.contact)}</h2><p class="contact-intro">${esc(c.intro)}</p></div>
  <div class="contact-info">${c.mail?`<a class="contact-large" href="mailto:${esc(c.mail)}">${esc(c.mail)}</a>`:''}${c.phone?`<a class="contact-large" href="tel:${phone}">${esc(c.phone)}</a>`:''}
  <div class="address">${[c.address,c.hours].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join('')}${social}</div></div></div>
  <div class="footer-end"><span>© ${new Date().getFullYear()} ${esc(data.brand)}</span><a href="#uvod">Zpět nahoru</a></div>`;
@@ -125,7 +144,7 @@ function showFairs(){
  const months=[...new Set(all.flatMap(e=>[e.start.slice(0,7),e.end.slice(0,7)]))].sort();
  if(!regions.includes(region))region='';
  if(!months.includes(month))month='';
- $('#fairs').innerHTML=`<div class="section-bar"><h1>${esc(data.titles.fairs)}</h1><div class="fair-filters">${selectBox('region','Oblast',[['','Celý svět'],...regions.map(r=>[r,r])],region)}${selectBox('month','Měsíc',[['','Všechny měsíce'],...months.map(m=>[m,monthCZ.format(new Date(m+'-01'))])],month)}</div></div>
+ $('#fairs').innerHTML=`<div class="section-bar"><h1>${titleMarkup(data.titles.fairs)}</h1><div class="fair-filters">${selectBox('region','Oblast',[['','Celý svět'],...regions.map(r=>[r,r])],region)}${selectBox('month','Měsíc',[['','Všechny měsíce'],...months.map(m=>[m,monthCZ.format(new Date(m+'-01'))])],month)}</div></div>
  <div class="fair-count" aria-live="polite"></div><div class="map-layout"><div class="map-root"></div><div class="fair-list" role="region" aria-label="Přehled veletrhů" tabindex="0"></div></div>`;
  fairResults();
 }
@@ -197,6 +216,7 @@ page.addEventListener('click',e=>{
   if(location.hash===target.hash){e.preventDefault();route()}
  }else if(target.matches('.menu-toggle'))toggleMenu(!$('#primary').classList.contains('open'));
  else if(target.matches('.edit-toggle'))window.toggleEditor?.();
+ else if('slide' in a&&Date.now()>ignoreUntil)showSlide(Number(a.slide));
  else if('step' in a)showSlide(slide+Number(a.step));
  else if('detailstep' in a)detail(projectView+Number(a.detailstep));
  else if(target.matches('.hero-open')&&Date.now()>ignoreUntil)detail(slide);
@@ -212,7 +232,7 @@ page.addEventListener('change',e=>{
  if(e.target.matches('[data-control=month]')){month=e.target.value;fairResults()}
 });
 page.addEventListener('touchstart',e=>{
- if(e.target.closest('.hero,.detail-frame')&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}else touchX=null;
+ if(!e.target.closest('.thumbnails')&&e.target.closest('.hero,.detail-frame')&&e.touches.length===1){touchX=e.touches[0].clientX;touchY=e.touches[0].clientY}else touchX=null;
 },{passive:true});
 page.addEventListener('touchend',e=>{
  if(touchX===null)return;

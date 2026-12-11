@@ -73,8 +73,8 @@ Před cestou si termín vždy ověřte u pořadatele.
 
 5   Podklady
 
-Písmo DM Sans je přiloženo pod licencí SIL Open Font License 1.1.
-Text licence najdete v podklady/OFL.txt. Ostatní písma jsou systémová.
+Písma DM Sans a Instrument Serif mají licenci SIL Open Font License 1.1.
+Ve složce podklady ji najdete v souborech OFL.txt a OFL-Instrument-Serif.txt.
 Podklad mapy vychází z veřejně dostupných dat Natural Earth 1 : 110 mil.
 https://www.naturalearthdata.com/about/terms-of-use/
 Zdrojem termínů jsou odkazy v kalendáři a v aktualizačním skriptu.

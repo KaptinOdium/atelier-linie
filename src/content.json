@@ -5,8 +5,8 @@
  "titles":{"portfolio":"Vybrané projekty","services":"Ceník služeb","fairs":"Veletrhy designu","contact":"Kontakt"},
  "contact":{"intro":"Plánujete stavbu nebo proměnu interiéru? Napište nám pár slov o svém projektu.","mail":"atelier@example.com","phone":"+420 000 000 000","address":"Praha 7, Holešovice","hours":"Schůzky po domluvě","social":"","socialLabel":"Instagram"},
  "projects":[
-  {"name":"Vila v Troji","place":"Praha","year":"2026","category":"Interiéry","type":"Rezidenční interiér","photo":"troja","alt":"Obývací pokoj s nízkou pohovkou, betonovým krbem a výhledem do zahrady.","text":"Obývací pokoj jsme otevřeli do zahrady po celé délce jižní stěny. Hrubý beton za krbem doplňuje dubový strop a knihovna z tmavého ořechu. Nízký nábytek nechává vyniknout výhled mezi stromy."},
   {"name":"Dům mezi borovicemi","place":"Šumava","year":"2026","category":"Architektura","type":"Rodinný dům","photo":"smrk","alt":"Dřevěný dům s tmavou fasádou a proskleným štítem uprostřed borovic.","text":"Půdorys domu určila mezera mezi vzrostlými borovicemi. Černé dřevěné obložení splývá ve stínu s kmeny stromů. Na západ se dům otevírá širokým oknem do lesa."},
+  {"name":"Vila v Troji","place":"Praha","year":"2026","category":"Interiéry","type":"Rezidenční interiér","photo":"troja","alt":"Obývací pokoj s nízkou pohovkou, betonovým krbem a výhledem do zahrady.","text":"Obývací pokoj jsme otevřeli do zahrady po celé délce jižní stěny. Hrubý beton za krbem doplňuje dubový strop a knihovna z tmavého ořechu. Nízký nábytek nechává vyniknout výhled mezi stromy."},
   {"name":"Byt v Karlíně","place":"Praha","year":"2025","category":"Interiéry","type":"Rezidenční interiér","photo":"karlin","alt":"Kuchyň s dubovými skříněmi a samostatným ostrovem ze světlého kamene.","text":"Za souvislou stěnou z dubové dýhy se skrývá spíž i veškerá technika. Kamenný ostrov slouží ráno jako snídaňový stůl a večer jako pracovní plocha pro společné vaření."},
   {"name":"Křeslo Oblouk","place":"Brno","year":"2025","category":"Nábytek","type":"Produktový design","photo":"oblouk","alt":"Vínové křeslo z ohýbaného dřeva v bočním slunci.","text":"Jediná ohýbaná skořepina tvoří opěradlo i obě područky. Vínové moření zachovává viditelnou kresbu dubové dýhy. Nízký kožený sedák lze při opravě jednoduše vyjmout."},
   {"name":"Dům s atriem","place":"Mikulov","year":"2024","category":"Architektura","type":"Rodinný dům","photo":"dvur","alt":"Slunný dvůr domu se smetanovou omítkou a osamělým stromem.","text":"Z obytných místností se vychází přímo na chráněný dvůr. Hluboké zápraží poskytuje stín i v nejteplejší části dne. Světlá omítka odráží světlo do pokojů obrácených na sever."},
@@ -21,11 +21,11 @@
  ],
  "priceNote":"Ceny jsou orientační a zahrnují DPH. Přesnou nabídku připravíme podle rozsahu projektu.",
  "themes":{
-  "menu":{"font":"dm","ink":"#191917","paper":"#ffffff","style":"start"},
-  "hero":{"font":"dm","ink":"#ffffff","paper":"#17120e","style":"start"},
-  "portfolio":{"font":"dm","ink":"#191917","paper":"#ffffff","style":"three"},
-  "services":{"font":"dm","ink":"#1d1d1a","paper":"#f3f2ee","style":"rows"},
-  "fairs":{"font":"dm","ink":"#1a1b19","paper":"#ffffff","style":"side"},
-  "contact":{"font":"dm","ink":"#f8f7f3","paper":"#20201e","style":"columns"}
+  "menu":{"font":"instrument","ink":"#23291f","paper":"#f8f7f2","style":"overlay"},
+  "hero":{"font":"instrument","ink":"#fffef7","paper":"#12150f","style":"start"},
+  "portfolio":{"font":"instrument","ink":"#22271e","paper":"#f8f7f2","style":"editorial"},
+  "services":{"font":"instrument","ink":"#22271e","paper":"#eeeee6","style":"rows"},
+  "fairs":{"font":"instrument","ink":"#22271e","paper":"#f8f7f2","style":"side"},
+  "contact":{"font":"instrument","ink":"#f8f7f2","paper":"#21291f","style":"columns"}
  }
 }
